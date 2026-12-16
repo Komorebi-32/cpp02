@@ -1,36 +1,53 @@
-# cpp02
+*This project has been created as part of the 42 curriculum by bkaras-g.*
 
-Module 02 of the C++ Piscine at 42 Paris.
+# C++ Module 02
 
 ## Description
 
-This repository contains exercises and practice code for the third module of the C++ Piscine (42). The exercises continue to develop C++ fundamentals through small projects and exercises.
+Third module of the C++ series at 42. It builds a fixed-point number class step by step, then uses it to decide whether a point is inside a triangle.
 
-## Requirements
+**What it covers:** ad-hoc polymorphism, operator overloading, Orthodox Canonical Form, fixed-point arithmetic.
 
-- A C++ compiler (g++, clang++)
-- make (if a Makefile is present)
+| Exercise | Program | What it does |
+|---|---|---|
+| `ex00` | `getafix` | First version of `Fixed`, in Orthodox Canonical Form, with 8 fractional bits. |
+| `ex01` | `geta_nicer_fix` | Adds conversions from and to `int` and `float`, and the `<<` operator. |
+| `ex02` | `geta_wonderful_fix` | Adds comparison, arithmetic, increment and decrement operators, plus `min` and `max`. |
+| `ex03` | `bsp` | Checks whether a point is strictly inside a triangle by comparing areas. Points on an edge or a vertex are outside. |
 
-## Build
+## Instructions
 
-If the repository contains a Makefile, build with:
+You need a C++ compiler and `make`. Each exercise has its own folder and its own `Makefile`, and compiles with `-Wall -Wextra -Werror` in C++98.
 
 ```bash
+git clone https://github.com/Komorebi-32/cpp02.git
+cd cpp02/ex00
 make
 ```
 
-If no Makefile is present, compile individual files with:
+`make clean` removes the object files, `make fclean` also removes the program, and `make re` rebuilds everything.
 
-```bash
-g++ -Wall -Wextra -Werror -std=c++98 -o program file.cpp
+### Examples
+
+```console
+$ ./bsp
+--- Triangle: A(0,0), B(10,0), C(0,10) ---
+
+[Inside Points]
+Test Point(1, 1): OK (Expected: True, Got: True)
+Test Point(3, 3): OK (Expected: True, Got: True)
+...
 ```
 
-## Usage
+## Resources
 
-Run compiled programs produced by the Makefile or compilation commands above. Specific usage depends on each exercise; check source files for details.
+- [Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic)
+- [ISO C++ FAQ: operator overloading](https://isocpp.org/wiki/faq/operator-overloading)
+- [cppreference: the rule of three](https://en.cppreference.com/w/cpp/language/rule_of_three)
+- [Subject of the module](en.subject.cpp02.pdf) (PDF)
 
-## Project structure
+### How AI was used
 
-- src/ or individual .cpp files — exercise implementations
-- includes/ or headers — header files (if present)
-- Makefile — (optional) build rules
+This README was drafted with Claude (Anthropic) from the source code and the subject.
+
+<!-- TODO (bkaras-g): the 42 subject asks how AI was used, for which tasks and which parts. Complete this section before merging. -->
